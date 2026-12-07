@@ -28,7 +28,7 @@
     }
 
     .container {
-      max-width: 820px;
+      max-width: 900px;
       margin: 0 auto;
     }
 
@@ -46,17 +46,17 @@
       letter-spacing: -0.02em;
     }
 
-    /* UTC 00:00 Timer Widget */
+    /* UTC Clock Widget */
     .utc-timer-box {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 7px 14px;
+      padding: 8px 16px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 2px;
     }
 
     .utc-timer-label {
@@ -74,41 +74,16 @@
       color: var(--cyan);
     }
 
-    .color-controls {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      margin-top: 2px;
-    }
-
-    .color-swatch {
-      width: 13px;
-      height: 13px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      cursor: pointer;
-      padding: 0;
-      transition: transform 0.12s ease;
-    }
-    .color-swatch:hover { transform: scale(1.2); }
-
-    .color-picker-input {
-      width: 16px;
-      height: 16px;
-      border: none;
-      background: none;
-      padding: 0;
-      cursor: pointer;
-    }
-    .color-picker-input::-webkit-color-swatch-wrapper { padding: 0; }
-    .color-picker-input::-webkit-color-swatch {
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.35);
+    .utc-date-display {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--muted);
     }
 
     .header-actions {
       display: flex;
       justify-content: flex-end;
+      align-items: center;
     }
 
     .discord-btn {
@@ -125,7 +100,7 @@
     }
     .discord-btn:hover { background: #4752c4; }
 
-    @media (max-width: 640px) {
+    @media (max-width: 680px) {
       header {
         grid-template-columns: 1fr;
         text-align: center;
@@ -207,17 +182,22 @@
       gap: 8px;
     }
 
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+
     .fish-table {
       width: 100%;
+      min-width: 640px;
       border-collapse: collapse;
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
     }
 
     .fish-table th, .fish-table td {
-      padding: 12px 14px;
+      padding: 12px 12px;
       text-align: left;
       border-bottom: 1px solid var(--border);
     }
@@ -225,16 +205,17 @@
     .fish-table tr:last-child td { border-bottom: none; }
 
     .fish-table th {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--muted);
       background: rgba(255, 255, 255, 0.02);
+      white-space: nowrap;
     }
 
     .fish-name {
       font-weight: 600;
-      font-size: 0.98rem;
+      font-size: 0.95rem;
     }
 
     .bait-tags {
@@ -247,22 +228,25 @@
       background: rgba(255, 255, 255, 0.06);
       padding: 2px 8px;
       border-radius: 6px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--text);
     }
 
-    .time-always { color: var(--cyan); font-size: 0.88rem; }
-    .time-window { color: var(--purple); font-size: 0.88rem; font-variant-numeric: tabular-nums; }
-    .time-none   { color: var(--muted); font-size: 0.88rem; }
+    .time-always { color: var(--cyan); font-size: 0.86rem; }
+    .time-window { color: var(--purple); font-size: 0.86rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .time-none   { color: var(--muted); font-size: 0.86rem; }
 
     .season-badge {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--text);
+      white-space: nowrap;
     }
+
     .size-cell {
       font-variant-numeric: tabular-nums;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--text);
+      white-space: nowrap;
     }
 
     .empty-state {
@@ -281,17 +265,9 @@
       <h1>Thiocc's Backyard Fish</h1>
 
       <div class="utc-timer-box">
-        <span class="utc-timer-label">UTC 00:00 Reset In</span>
-        <div class="utc-timer-display" id="utcTimerDisplay">--:--:--</div>
-        <div class="color-controls" title="Choose timer text color">
-          <button class="color-swatch" style="background: #38bdf8;" data-color="#38bdf8" aria-label="Cyan"></button>
-          <button class="color-swatch" style="background: #f5b942;" data-color="#f5b942" aria-label="Gold"></button>
-          <button class="color-swatch" style="background: #c084fc;" data-color="#c084fc" aria-label="Purple"></button>
-          <button class="color-swatch" style="background: #4ade80;" data-color="#4ade80" aria-label="Green"></button>
-          <button class="color-swatch" style="background: #f87171;" data-color="#f87171" aria-label="Red"></button>
-          <button class="color-swatch" style="background: #e6e8f0;" data-color="#e6e8f0" aria-label="White"></button>
-          <input type="color" id="customTimerColor" class="color-picker-input" value="#38bdf8" title="Custom color" />
-        </div>
+        <span class="utc-timer-label">Current UTC Time</span>
+        <div class="utc-timer-display" id="utcTimerDisplay">--:--:-- UTC</div>
+        <div class="utc-date-display" id="utcDateDisplay">---</div>
       </div>
 
       <div class="header-actions">
@@ -301,7 +277,7 @@
 
     <div class="controls">
       <input type="text" id="searchInput" class="search-input" placeholder="Search fish name..." />
-      
+
       <div class="filter-row" id="starFilters">
         <span class="filter-label">Stars:</span>
         <button class="pill active" data-star="all">All</button>
@@ -338,6 +314,12 @@
         <button class="pill" data-season="always">Always</button>
         <button class="pill" data-season="seasonal">Seasonal</button>
       </div>
+
+      <div class="filter-row" id="bitingFilters">
+        <span class="filter-label">Status:</span>
+        <button class="pill active" data-biting="all">All</button>
+        <button class="pill" data-biting="now">Biting Now</button>
+      </div>
     </div>
 
     <div id="listContainer"></div>
@@ -346,67 +328,146 @@
   <script>
     // ==========================================
     // EDIT YOUR FISH LIST HERE
-    // season: leave "" or omit for "Always", or set e.g. "Jun 1 - Aug 31"
-    // maxSize: number in cm (e.g. 120), or null if unknown
+    // season: leave "" or "Always" for all year, or set e.g. "May 1 - Sep 30"
+    // avgSize / maxSize: numbers in cm, or null if unknown
     // ==========================================
     const myFish = [
-      { name: "Alpine Bullhead",     discordName: "Alpine Bullhead",     stars: 1, bait: ["Insects"],                     time: "",              season: "Always", maxSize: 11 },
-      { name: "Common Bleak",        discordName: "Common Bleak",        stars: 1, bait: ["Dough", "Insects"],            time: "",              season: "Always", maxSize: 25 },
-      { name: "Guppy",               discordName: "Guppy",               stars: 1, bait: ["Dough", "Vegetal"],            time: "",              season: "Always", maxSize: 7 },
-      { name: "Black Buffalo",       discordName: "Black Buffalo",       stars: 2, bait: ["Dough", "Insects", "Vegetal"], time: "",              season: "Always", maxSize: 123 },
-      { name: "Black Molly",         discordName: "Black Molly",         stars: 2, bait: ["Insects", "Vegetal"],          time: "",              season: "Always", maxSize: 9 },
-      { name: "Blue Lyretail",       discordName: "Blue Lyretail",       stars: 2, bait: ["Meat", "Insects"],             time: "12:00 - 18:00", season: "Always", maxSize: 7 },
-      { name: "Clown Loach",         discordName: "Clown Loach",         stars: 2, bait: ["Insects", "Vegetal"],          time: "",              season: "Always", maxSize: 52 },
-      { name: "Corydoras Julii",     discordName: "Corydoras Julii",     stars: 2, bait: ["Dough", "Insects", "Vegetal"], time: "",              season: "Always", maxSize: 6 },
-      { name: "Hairy Pufferfish",    discordName: "Hairy Pufferfish",    stars: 2, bait: ["Fish", "Insects"],             time: "",              season: "Always", maxSize: 12 },
-      { name: "Pumpkinseed Sunfish", discordName: "Pumpkinseed Sunfish", stars: 2, bait: ["Fish", "Insects", "Lures"],    time: "08:00 - 18:00", season: "Always", maxSize: 25 },
-      { name: "Striped Headstander", discordName: "Striped Headstander", stars: 2, bait: ["Dough", "Insects", "Vegetal"], time: "08:00 - 18:00", season: "Always", maxSize: 22 },
-      { name: "Wrestling Halfbeak",  discordName: "Wrestling Halfbeak",  stars: 2, bait: ["Fish", "Insects"],             time: "",              season: "Always", maxSize: 8 },
-      { name: "African Knifefish",   discordName: "African Knife",       stars: 3, bait: ["Fish", "Insects"],             time: "Always",        season: "Always", maxSize: 165 },
-      { name: "Redhead Cichlid",     discordName: "Redhead Cichlid",     stars: 3, bait: ["Dough", "Insects", "Vegetal"], time: "Always",        season: "Always", maxSize: 35 },
-      { name: "Zebra Pleco",         discordName: "Zebra Pleco",         stars: 3, bait: ["Insects"],                     time: "Always",        season: "Always", maxSize: 8 },
-      { name: "Amazon Leaf Fish",    discordName: "Amazon Leaf Fish",    stars: 4, bait: ["Fish", "Insects"],             time: "11:00 - 17:00", season: "Always", maxSize: 12 },
-      { name: "Giant Barb",          discordName: "Giant Barb",          stars: 4, bait: [ "Dough", "Insects", "Vegetal"],time: "",              season: "Always", maxSize: 295 },
-      { name: "Green Arowana",       discordName: "Green Arowana",       stars: 4, bait: ["Fish", "Insects"],             time: "01:00 - 06:00", season: "Always", maxSize: 62 },
-      { name: "Jaguar Guapote",      discordName: "Jaguar Guapote",      stars: 4, bait: ["Fish", "Lures"],               time: "",              season: "Always", maxSize: 55 },
-      { name: "Kuhli Loach",         discordName: "Kuhli Loach",         stars: 4, bait: ["Insects"],                     time: "20:00 - 04:00", season: "Always", maxSize: 11 }
+      { name: "Alpine Bullhead",     discordName: "Alpine Bullhead",     stars: 1, bait: ["Insects"],                     time: "",              season: "Always", avgSize: 8, maxSize: 11 },
+      { name: "Common Bleak",        discordName: "Common Bleak",        stars: 1, bait: ["Dough", "Insects"],            time: "",              season: "Always", avgSize: 12,   maxSize: 25 },
+      { name: "Guppy",               discordName: "Guppy",               stars: 1, bait: ["Dough", "Vegetal"],            time: "",              season: "Always", avgSize: 4,    maxSize: 7 },
+      { name: "Black Buffalo",       discordName: "Black Buffalo",       stars: 2, bait: ["Dough", "Insects", "Vegetal"], time: "",              season: "Always", avgSize: 52, maxSize: 123 },
+      { name: "Black Molly",         discordName: "Black Molly",         stars: 2, bait: ["Insects", "Vegetal"],          time: "",              season: "Always", avgSize: 4,    maxSize: 9 },
+      { name: "Blue Lyretail",       discordName: "Blue Lyretail",       stars: 2, bait: ["Meat", "Insects"],             time: "12:00 - 18:00", season: "Always", avgSize: 3, maxSize: 7 },
+      { name: "Clown Loach",         discordName: "Clown Loach",         stars: 2, bait: ["Insects", "Vegetal"],          time: "",              season: "Always", avgSize: 24, maxSize: 52 },
+      { name: "Corydoras Julii",     discordName: "Corydoras Julii",     stars: 2, bait: ["Dough", "Insects", "Vegetal"], time: "",              season: "Always", avgSize: 4,    maxSize: 6 },
+      { name: "Hairy Pufferfish",    discordName: "Hairy Pufferfish",    stars: 2, bait: ["Fish", "Insects"],             time: "",              season: "Always", avgSize: 7, maxSize: 12 },
+      { name: "Pumpkinseed Sunfish", discordName: "Pumpkinseed Sunfish", stars: 2, bait: ["Fish", "Insects", "Lures"],    time: "08:00 - 18:00", season: "Always", avgSize: 13,   maxSize: 25 },
+      { name: "Striped Headstander", discordName: "Striped Headstander", stars: 2, bait: ["Dough", "Insects", "Vegetal"], time: "08:00 - 18:00", season: "Always", avgSize: 9,    maxSize: 22 },
+      { name: "Wrestling Halfbeak",  discordName: "Wrestling Halfbeak",  stars: 2, bait: ["Fish", "Insects"],             time: "",              season: "Always", avgSize: 5,    maxSize: 8 },
+      { name: "African Knifefish",   discordName: "African Knife",       stars: 3, bait: ["Fish", "Insects"],             time: "Always",        season: "Always", avgSize: 50,   maxSize: 165 },
+      { name: "Redhead Cichlid",     discordName: "Redhead Cichlid",     stars: 3, bait: ["Dough", "Insects", "Vegetal"], time: "Always",        season: "Always", avgSize: 22, maxSize: 35 },
+      { name: "Zebra Pleco",         discordName: "Zebra Pleco",         stars: 3, bait: ["Insects"],                     time: "Always",        season: "Always", avgSize: 4, maxSize: 8 },
+      { name: "Amazon Leaf Fish",    discordName: "Amazon Leaf Fish",    stars: 4, bait: ["Fish", "Insects"],             time: "11:00 - 17:00", season: "Always", avgSize: 6, maxSize: 12 },
+      { name: "Giant Barb",          discordName: "Giant Barb",          stars: 4, bait: ["Dough", "Insects", "Vegetal"], time: "",              season: "Always", avgSize: 180, maxSize: 295 },
+      { name: "Green Arowana",       discordName: "Green Arowana",       stars: 4, bait: ["Fish", "Insects"],             time: "01:00 - 06:00", season: "Always", avgSize: 31,   maxSize: 62 },
+      { name: "Jaguar Guapote",      discordName: "Jaguar Guapote",      stars: 4, bait: ["Fish", "Lures"],               time: "",              season: "Always", avgSize: 32,   maxSize: 55 },
+      { name: "Kuhli Loach",         discordName: "Kuhli Loach",         stars: 4, bait: ["Insects"],                     time: "20:00 - 04:00", season: "Always", avgSize: 7, maxSize: 11 }
     ];
 
     // ==========================================
-    // UTC 00:00 COUNTDOWN TIMER & COLOR PICKER
+    // LIVE UTC CLOCK + LIVE UTC DAY & MONTH
     // ==========================================
     const utcTimerDisplay = document.getElementById("utcTimerDisplay");
-    const customTimerColor = document.getElementById("customTimerColor");
+    const utcDateDisplay = document.getElementById("utcDateDisplay");
+    let lastRenderedMinute = -1;
 
-    function setTimerColor(hex) {
-      utcTimerDisplay.style.color = hex;
-      customTimerColor.value = hex;
-      localStorage.setItem("thiocc_timer_color", hex);
-    }
-
-    // Load saved color if available
-    const savedColor = localStorage.getItem("thiocc_timer_color");
-    if (savedColor) setTimerColor(savedColor);
-
-    document.querySelectorAll(".color-swatch").forEach(btn => {
-      btn.addEventListener("click", () => setTimerColor(btn.dataset.color));
-    });
-
-    customTimerColor.addEventListener("input", (e) => {
-      setTimerColor(e.target.value);
-    });
-
-   function updateUtcClock() {
+    function updateUtcClock() {
       const now = new Date();
       const hours = String(now.getUTCHours()).padStart(2, "0");
       const minutes = String(now.getUTCMinutes()).padStart(2, "0");
       const seconds = String(now.getUTCSeconds()).padStart(2, "0");
 
       utcTimerDisplay.textContent = `${hours}:${minutes}:${seconds} UTC`;
+      utcDateDisplay.textContent = now.toLocaleDateString("en-US", {
+        weekday: "short",
+        month: "long",
+        day: "numeric",
+        timeZone: "UTC"
+      });
+
+      // Keep "Biting Now" live as minutes roll over
+      if (selectedBiting === "now" && now.getUTCMinutes() !== lastRenderedMinute) {
+        lastRenderedMinute = now.getUTCMinutes();
+        renderList();
+      }
     }
 
-    updateUtcClock();
-    setInterval(updateUtcClock, 1000);
+    // ==========================================
+    // BITING NOW CHECKERS (UTC TIME + SEASON)
+    // ==========================================
+    const MONTH_MAP = {
+      jan: 1, january: 1,
+      feb: 2, february: 2,
+      mar: 3, march: 3,
+      apr: 4, april: 4,
+      may: 5,
+      jun: 6, june: 6,
+      jul: 7, july: 7,
+      aug: 8, august: 8,
+      sep: 9, sept: 9, september: 9,
+      oct: 10, october: 10,
+      nov: 11, november: 11,
+      dec: 12, december: 12
+    };
+
+    function parseMonthDay(str, isEnd) {
+      const clean = str.trim().toLowerCase();
+      let m = clean.match(/^([a-z]+)\s*(\d{1,2})?$/);
+      if (m && MONTH_MAP[m[1]]) {
+        const month = MONTH_MAP[m[1]];
+        const day = m[2] ? parseInt(m[2], 10) : (isEnd ? 31 : 1);
+        return month * 100 + day;
+      }
+      m = clean.match(/^(\d{1,2})\s+([a-z]+)$/);
+      if (m && MONTH_MAP[m[2]]) {
+        const month = MONTH_MAP[m[2]];
+        const day = parseInt(m[1], 10);
+        return month * 100 + day;
+      }
+      return null;
+    }
+
+    function isInCurrentSeason(seasonStr, now) {
+      const val = (seasonStr || "Always").trim().toLowerCase();
+      if (!val || val === "always" || val === "all year") return true;
+
+      const currentMD = (now.getUTCMonth() + 1) * 100 + now.getUTCDate();
+      const ranges = val.split(",");
+
+      for (const range of ranges) {
+        const parts = range.split(/\s*[-–to]+\s*/);
+        if (parts.length === 1) {
+          const single = parseMonthDay(parts[0], false);
+          if (single !== null && Math.floor(single / 100) === now.getUTCMonth() + 1) {
+            return true;
+          }
+        } else if (parts.length >= 2) {
+          const startMD = parseMonthDay(parts[0], false);
+          const endMD = parseMonthDay(parts[1], true);
+          if (startMD !== null && endMD !== null) {
+            if (startMD <= endMD) {
+              if (currentMD >= startMD && currentMD <= endMD) return true;
+            } else {
+              if (currentMD >= startMD || currentMD <= endMD) return true;
+            }
+          }
+        }
+      }
+      return false;
+    }
+
+    function isInCurrentUtcTime(timeStr, now) {
+      const val = (timeStr || "").trim().toLowerCase();
+      if (!val || val === "always" || val === "all day") return true;
+
+      const match = val.match(/(\d{1,2}):(\d{2})\s*[-–]\s*(\d{1,2}):(\d{2})/);
+      if (!match) return true;
+
+      const startMin = parseInt(match[1], 10) * 60 + parseInt(match[2], 10);
+      const endMin = parseInt(match[3], 10) * 60 + parseInt(match[4], 10);
+      const nowMin = now.getUTCHours() * 60 + now.getUTCMinutes();
+
+      if (startMin <= endMin) {
+        return nowMin >= startMin && nowMin < endMin;
+      } else {
+        return nowMin >= startMin || nowMin < endMin;
+      }
+    }
+
+    function isBitingNow(fish, now = new Date()) {
+      return isInCurrentSeason(fish.season, now) && isInCurrentUtcTime(fish.time, now);
+    }
+
     // ==========================================
     // FILTER & TABLE RENDERING
     // ==========================================
@@ -414,11 +475,14 @@
     let selectedBait = "all";
     let selectedTime = "all";
     let selectedSeason = "all";
+    let selectedBiting = "all";
     let searchQuery = "";
 
     const listContainer = document.getElementById("listContainer");
 
     function renderList() {
+      const now = new Date();
+
       const filtered = myFish.filter(fish => {
         const matchesStar = selectedStar === "all" || fish.stars === Number(selectedStar);
         const matchesBait = selectedBait === "all" || fish.bait.includes(selectedBait);
@@ -438,7 +502,9 @@
           (selectedSeason === "always" && isSeasonAlways) ||
           (selectedSeason === "seasonal" && !isSeasonAlways);
 
-        return matchesStar && matchesBait && matchesSearch && matchesTime && matchesSeason;
+        const matchesBiting = selectedBiting === "all" || isBitingNow(fish, now);
+
+        return matchesStar && matchesBait && matchesSearch && matchesTime && matchesSeason && matchesBiting;
       });
 
       if (filtered.length === 0) {
@@ -465,7 +531,11 @@
             ? `<span class="time-always">Always</span>`
             : `<span class="season-badge">${seasonText}</span>`;
 
-          const sizeHtml = fish.maxSize != null
+          const avgSizeHtml = fish.avgSize != null
+            ? `<span class="size-cell">${fish.avgSize} cm</span>`
+            : `<span class="time-none">—</span>`;
+
+          const maxSizeHtml = fish.maxSize != null
             ? `<span class="size-cell">${fish.maxSize} cm</span>`
             : `<span class="time-none">—</span>`;
 
@@ -475,7 +545,8 @@
               <td><div class="bait-tags">${baitBadges}</div></td>
               <td>${timeHtml}</td>
               <td>${seasonHtml}</td>
-              <td>${sizeHtml}</td>
+              <td>${avgSizeHtml}</td>
+              <td>${maxSizeHtml}</td>
             </tr>
           `;
         }).join("");
@@ -483,18 +554,21 @@
         html += `
           <section class="tier-section">
             <div class="tier-header">${starsText}</div>
-            <table class="fish-table">
-              <thead>
-                <tr>
-                  <th style="width: 26%;">Fish</th>
-                  <th style="width: 28%;">Bait</th>
-                  <th style="width: 17%;">Time</th>
-                  <th style="width: 17%;">Season</th>
-                  <th style="width: 12%;">Max Size</th>
-                </tr>
-              </thead>
-              <tbody>${rows}</tbody>
-            </table>
+            <div class="table-wrap">
+              <table class="fish-table">
+                <thead>
+                  <tr>
+                    <th style="width: 24%;">Fish</th>
+                    <th style="width: 26%;">Bait</th>
+                    <th style="width: 15%;">Time</th>
+                    <th style="width: 13%;">Season</th>
+                    <th style="width: 11%;">Avg Size</th>
+                    <th style="width: 11%;">Biggest</th>
+                  </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>
           </section>
         `;
       }
@@ -521,6 +595,7 @@
     bindPillGroup("baitFilters", "bait", val => selectedBait = val);
     bindPillGroup("timeFilters", "time", val => selectedTime = val);
     bindPillGroup("seasonFilters", "season", val => selectedSeason = val);
+    bindPillGroup("bitingFilters", "biting", val => selectedBiting = val);
 
     // Generate & Copy Discord ANSI format
     document.getElementById("copyDiscordBtn").addEventListener("click", () => {
@@ -553,7 +628,9 @@
       });
     });
 
-    // Initial render
+    // Initialize clock and table
+    updateUtcClock();
+    setInterval(updateUtcClock, 1000);
     renderList();
   </script>
 </body>
